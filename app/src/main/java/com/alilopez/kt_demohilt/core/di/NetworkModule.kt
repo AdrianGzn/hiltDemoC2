@@ -11,6 +11,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+
     @Provides
     @Singleton
     @JsonPlaceHolderRetrofit
@@ -27,6 +28,16 @@ object NetworkModule {
     fun provideRickRetrofit(): Retrofit {
         return Retrofit.Builder()
             .baseUrl("https://rickandmortyapi.com/api/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    @AdriWebRetrofit
+    fun provideAdriWebRetrofit(): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl("https://adri-web.icu/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
